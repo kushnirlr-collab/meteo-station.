@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Метеостанция</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf3ff;
+            color: #263b55;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        h1 { text-align: center; }
+        section {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+        }
+        button {
+            background: #2585df;
+            color: white;
+            border: 0;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        input {
+            padding: 8px;
+            width: 90px;
+            margin: 5px;
+        }
+        .on { color: green; font-weight: bold; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 9px;
+            text-align: center;
+        }
+        th { background: #dcecff; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+
+<h1>Метеостанция</h1>
+
+<section>
+    <h2>Текущие показания</h2>
+    <p>Температура: <span id="temp">—</span> °C</p>
+    <p>Влажность: <span id="hum">—</span> %</p>
+</section>
+
+<section>
+    <h2>Имитаторы нагрузок</h2>
+    <p>Кондиционер: <span id="load-ac">ВЫКЛ</span>
+        <button class="load-btn" data-load="ac">ВКЛ/ВЫКЛ</button>
+    </p>
+    <p>Обогреватель: <span id="load-heater">ВЫКЛ</span>
+        <button class="load-btn" data-load="heater">ВКЛ/ВЫКЛ</button>
+    </p>
+    <p>Увлажнитель: <span id="load-humidifier">ВЫКЛ</span>
+        <button class="load-btn" data-load="humidifier">ВКЛ/ВЫКЛ</button>
+    </p>
+</section>
+
+<section>
+    <h2>Режим</h2>
+    <p>Текущий режим: <b id="mode">ручной</b></p>
+    <button id="toggle-mode">Переключить ручной/авто</button>
+</section>
+
+<section id="thresholds-block" hidden>
+    <h2>Пороговые значения</h2>
+    <form id="thresholds-form">
+        Температура минимум:
+        <input id="tmin" type="number" step="0.1">
+        Температура максимум:
+        <input id="tmax" type="number" step="0.1"><br>
+        Влажность минимум:
+        <input id="hmin" type="number" step="0.1">
+        Влажность максимум:
+        <input id="hmax" type="number" step="0.1">
+        <button type="submit">Сохранить пороги</button>
+    </form>
+    <p id="thresholds-result"></p>
+</section>
+
+<section id="targets-block" hidden>
+    <h2>Целевые значения</h2>
+    <form id="targets-form">
+        Температура:
+        <input id="target-t" type="number" step="0.1">
+        Влажность:
+        <input id="target-h" type="number" step="0.1">
+        <button type="submit">Применить цели</button>
+    </form>
+    <p id="targets-result"></p>
+</section>
+
+<section>
+    <h2>Обучение модели</h2>
+    <button id="train-btn">Обучить модель</button>
+    <p id="train-result"></p>
+
+    <h2>История обучения</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Версия</th>
+                <th>Статус</th>
+                <th>Inertia</th>
+                <th>Silhouette</th>
+            </tr>
+        </thead>
+        <tbody id="training-logs"></tbody>
+    </table>
+</section>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
